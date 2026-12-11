@@ -1,7 +1,6 @@
-title:
-  da: Nat
-  en: Night
-year: 2025
+title: Nat
+titleEn: Night
+year: '2025'
 technique:
   da: Tusch på papir
   en: Ink on paper
@@ -9,11 +8,11 @@ dimensions: 30 × 40 cm
 status: available
 featured: true
 images:
-  - src: ../../assets/works/nat/1.jpg
+  - src: ../../assets/works/nat/images/0/src.jpg
     alt:
       da: Mørkt værk med en gul måne
       en: Dark work with a yellow moon
-  - src: ../../assets/works/nat/2.jpg
+  - src: ../../assets/works/nat/images/1/src.jpg
     alt:
       da: Variation af samme motiv
       en: Variation of the same motif

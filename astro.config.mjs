@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
+import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,4 +16,8 @@ export default defineConfig({
 			prefixDefaultLocale: false,
 		},
 	},
+	// Sitet er statisk. React og adapteren bruges kun af Keystatic-brugerfladen
+	// (/keystatic) og dens API, som kører som serverless-funktion på Vercel.
+	integrations: [react(), keystatic()],
+	adapter: vercel(),
 });

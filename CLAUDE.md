@@ -20,14 +20,21 @@ Princip: **ingen unødvendige afhængigheder**. Tilføj kun en pakke, hvis den l
 
 ## Indholdsmodel
 
-Skemaet er defineret i `src/content.config.ts`. Indhold er YAML-filer i `src/content/`:
+Skemaet er defineret **to steder, som skal holdes i sync**: `src/content.config.ts` (Astro/Zod, bruges af sitet) og `keystatic.config.ts` (CMS-felterne). Indhold er YAML-filer i `src/content/`, skrevet af Keystatic:
 
-- **Værk** (`works/<slug>.yaml`): `title`, `year`, `technique`, `dimensions`, `status` (`available`/`sold`/`private`), `featured`, `images` (liste af `src` + `alt`; første er hovedbillede), `description`, `series` (liste af serie-slugs)
-- **Serie/Udstilling** (`series/<slug>.yaml`): `title`, `kind` (`series`/`exhibition`), `period`, `location`, `description`
-- **Side** (`pages/om.yaml`, `pages/kontakt.yaml`): `title`, `body`
-- **Indstillinger** (`site/settings.yaml`): kunstnernavn, intro, e-mail, links
-- Oversatte felter er objekter `{ da, en }`. Dansk er påkrævet; tom engelsk falder tilbage til dansk (`t()` i `src/i18n.ts`). Lange tekster er ren tekst; tom linje = nyt afsnit.
-- Værkbilleder ligger i `src/assets/works/<slug>/` og refereres relativt fra YAML (`../../assets/works/...`), så Astro optimerer dem.
+- **Værk** (`works/<slug>.yaml`): `title` (dansk, giver filnavnet) + `titleEn`, `year` (tekst, 4 cifre), `technique`, `dimensions`, `status` (`none`/`available`/`sold`/`private`), `featured`, `images` (liste af `src` + `alt`; første er hovedbillede), `description`, `series` (liste af serie-slugs)
+- **Serie/Udstilling** (`series/<slug>.yaml`): `title` + `titleEn`, `kind` (`series`/`exhibition`), `period`, `location`, `description`
+- **Side** (Keystatic-singletons `pages/om.yaml`, `pages/kontakt.yaml`): `title`, `body`
+- **Indstillinger** (singleton `site/settings.yaml`): kunstnernavn, intro, e-mail, links
+- Øvrige oversatte felter er objekter `{ da, en }`. Dansk er påkrævet; tom engelsk (`""`) falder tilbage til dansk (`t()` i `src/i18n.ts`). `title`/`titleEn` samles til `{ da, en }` af en transform i `content.config.ts`. Lange tekster er ren tekst; tom linje = nyt afsnit.
+- Værkbilleder ligger i `src/assets/works/<slug>/images/<n>/src.<ext>` (Keystatics navngivning) og refereres relativt fra YAML (`../../assets/works/...`), så Astro optimerer dem.
+
+## CMS (Keystatic)
+
+- Brugerflade på `/keystatic`. Kører som serverless-funktion via `@astrojs/vercel`; resten af sitet er statisk. React bruges kun af Keystatic.
+- Lokalt (`npm run dev`) gemmer den til disken (`kind: 'local'`); i produktion via GitHub (`kind: 'github'`). `PUBLIC_KEYSTATIC_MODE=github` tvinger GitHub-tilstand lokalt.
+- Miljøvariabler: se `.env.example` (sættes i Vercel). Commit aldrig `.env`.
+- Asgers ændringer i produktion bliver commits direkte på `main` og deployes automatisk.
 
 ## Struktur og i18n
 

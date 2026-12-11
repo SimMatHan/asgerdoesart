@@ -1,7 +1,6 @@
-title:
-  da: Kystlinje I
-  en: Coastline I
-year: 2023
+title: Kystlinje I
+titleEn: Coastline I
+year: '2023'
 technique:
   da: Olie på lærred
   en: Oil on canvas
@@ -9,11 +8,11 @@ dimensions: 80 × 60 cm
 status: sold
 featured: true
 images:
-  - src: ../../assets/works/kystlinje-i/1.jpg
+  - src: ../../assets/works/kystlinje-i/images/0/src.jpg
     alt:
       da: Grønligt landskabsmaleri med lys horisont
       en: Greenish landscape painting with a pale horizon
-  - src: ../../assets/works/kystlinje-i/2.jpg
+  - src: ../../assets/works/kystlinje-i/images/1/src.jpg
     alt:
       da: Detalje af værket
       en: Detail of the work

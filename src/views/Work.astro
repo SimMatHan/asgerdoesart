@@ -60,7 +60,7 @@ const partOf = await getEntries(data.series);
 					)
 				}
 				{
-					data.status && (
+					data.status && data.status !== 'none' && (
 						<>
 							<dt>{tr('work.status')}</dt>
 							<dd>{tr(`status.${data.status}`)}</dd>

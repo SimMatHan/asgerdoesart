@@ -1,7 +1,6 @@
-title:
-  da: Uden titel (blå)
-  en: Untitled (blue)
-year: 2024
+title: Uden titel (blå)
+titleEn: Untitled (blue)
+year: '2024'
 technique:
   da: Akryl på lærred
   en: Acrylic on canvas
@@ -9,7 +8,7 @@ dimensions: 120 × 90 cm
 status: available
 featured: true
 images:
-  - src: ../../assets/works/uden-titel-blaa/1.jpg
+  - src: ../../assets/works/uden-titel-blaa/images/0/src.jpg
     alt:
       da: Abstrakt maleri i blå toner med en lys cirkel
       en: Abstract painting in blue tones with a pale circle

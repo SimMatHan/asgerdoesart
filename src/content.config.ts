@@ -11,15 +11,32 @@ const localized = z.object({
 	en: z.string().optional(),
 });
 
+/**
+ * Keystatic kræver en enkelt tekst-titel (bruges til filnavnet), så titlen
+ * gemmes som `title` (dansk) + `titleEn`. Her samles de til `{ da, en }`,
+ * så siderne kan bruge `t()` som for alle andre tekster.
+ */
+const titled = {
+	title: z.string(),
+	titleEn: z.string().optional(),
+};
+const toLocalizedTitle = <T extends { title: string; titleEn?: string | undefined }>({
+	titleEn,
+	...rest
+}: T) => ({ ...rest, title: { da: rest.title, en: titleEn } });
+
 const works = defineCollection({
 	loader: glob({ pattern: '*.yaml', base: './src/content/works' }),
 	schema: ({ image }) =>
-		z.object({
-			title: localized,
-			year: z.number().int(),
+		z
+			.object({
+			...titled,
+			// Keystatic gemmer året som tekst; begge dele accepteres.
+			year: z.coerce.number().int(),
 			technique: localized,
 			dimensions: z.string().optional(),
-			status: z.enum(['available', 'sold', 'private']).optional(),
+			// 'none' = vis ingen status
+			status: z.enum(['available', 'sold', 'private', 'none']).optional(),
 			featured: z.boolean().default(false),
 			images: z
 				.array(
@@ -31,18 +48,21 @@ const works = defineCollection({
 				.min(1),
 			description: localized.optional(),
 			series: z.array(reference('series')).default([]),
-		}),
+		})
+			.transform(toLocalizedTitle),
 });
 
 const series = defineCollection({
 	loader: glob({ pattern: '*.yaml', base: './src/content/series' }),
-	schema: z.object({
-		title: localized,
+	schema: z
+		.object({
+		...titled,
 		kind: z.enum(['series', 'exhibition']),
 		period: z.string().optional(),
 		location: z.string().optional(),
 		description: localized.optional(),
-	}),
+	})
+		.transform(toLocalizedTitle),
 });
 
 const pages = defineCollection({

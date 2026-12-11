@@ -1,7 +1,6 @@
-title:
-  da: Studie i rødt
-  en: Study in red
-year: 2022
+title: Studie i rødt
+titleEn: Study in red
+year: '2022'
 technique:
   da: Blandteknik på papir
   en: Mixed media on paper
@@ -9,7 +8,7 @@ dimensions: 42 × 29,7 cm
 status: private
 featured: false
 images:
-  - src: ../../assets/works/studie-i-roedt/1.jpg
+  - src: ../../assets/works/studie-i-roedt/images/0/src.jpg
     alt:
       da: Rødt abstrakt værk på papir
       en: Red abstract work on paper
