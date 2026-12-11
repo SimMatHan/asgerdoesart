@@ -1,0 +1,13 @@
+---
+import { paragraphs } from '../i18n';
+
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="prose">
+	{paragraphs(text).map((p) => <p>{p}</p>)}
+</div>

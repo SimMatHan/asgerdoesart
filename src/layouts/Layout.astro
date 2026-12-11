@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { paths, useTranslations, type Lang } from '../i18n';
+import { getSettings } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	/** Sidens titel; udelades på forsiden. */
+	title?: string;
+	description?: string;
+	/** Samme side på det andet sprog. */
+	alternate: string;
+}
+
+const { lang, title, description, alternate } = Astro.props;
+const settings = await getSettings();
+const tr = useTranslations(lang);
+const otherLang: Lang = lang === 'da' ? 'en' : 'da';
+const pageTitle = title ? `${title} – ${settings.name}` : settings.name;
+const currentPath = Astro.url.pathname;
+const nav = [
+	{ href: paths.works(lang), label: tr('nav.works') },
+	{ href: paths.about(lang), label: tr('nav.about') },
+	{ href: paths.contact(lang), label: tr('nav.contact') },
+];
+const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(href);
+const site = Astro.site;
+const abs = (path: string) => (site ? new URL(path, site).href : path);
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{pageTitle}</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={abs(currentPath)} />
+		<link rel="alternate" hreflang={lang} href={abs(currentPath)} />
+		<link rel="alternate" hreflang={otherLang} href={abs(alternate)} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:locale" content={lang === 'da' ? 'da_DK' : 'en_GB'} />
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<body>
+		<a class="visually-hidden skip" href="#main">{tr('skip')}</a>
+		<header class="site-header container">
+			<a class="site-name" href={paths.home(lang)}>{settings.name}</a>
+			<nav aria-label={lang === 'da' ? 'Hovedmenu' : 'Main menu'}>
+				<ul>
+					{
+						nav.map((item) => (
+							<li>
+								<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+					<li>
+						<a href={alternate} hreflang={otherLang} lang={otherLang} title={tr('lang.switchLabel')}>
+							{tr('lang.switch')}
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</header>
+		<main id="main" class="container">
+			<slot />
+		</main>
+		<footer class="site-footer container muted">
+			© {new Date().getFullYear()}
+			{settings.name}
+		</footer>
+	</body>
+</html>
+
+<style>
+	.skip:focus {
+		position: static;
+		width: auto;
+		height: auto;
+		clip: auto;
+		display: block;
+		padding: var(--space-2) var(--gutter);
+	}
+	.site-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-2) var(--space-4);
+		padding-block: var(--space-4);
+	}
+	.site-name {
+		font-weight: 600;
+		font-size: 1.125rem;
+		text-decoration: none;
+	}
+	nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	nav a {
+		text-decoration: none;
+	}
+	nav a:hover,
+	nav a[aria-current='page'] {
+		text-decoration: underline;
+	}
+	nav li:last-child {
+		color: var(--color-muted);
+	}
+	main {
+		padding-block: var(--space-4) var(--space-6);
+		min-height: 60vh;
+	}
+	.site-footer {
+		padding-block: var(--space-5);
+		border-top: 1px solid var(--color-line);
+		font-size: 0.875rem;
+	}
+</style>

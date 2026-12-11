@@ -18,12 +18,25 @@ Website for kunstneren **Asgerdoesart**. Sitet skal både give overblik over væ
 
 Princip: **ingen unødvendige afhængigheder**. Tilføj kun en pakke, hvis den løser et reelt problem, og nævn den i PR-beskrivelsen.
 
-## Indholdsmodel (planlagt)
+## Indholdsmodel
 
-- **Værk**: titel (da/en), år, teknik (da/en), mål, status (til salg / solgt / privateje), billeder, beskrivelse (da/en), udvalgt, relationer til serier/udstillinger
-- **Serie/Udstilling**: én type med et `type`-felt; titel, periode, sted, beskrivelse
-- **Side**: fx Om og Kontakt
-- Oversatte felter falder tilbage til dansk, hvis engelsk mangler.
+Skemaet er defineret i `src/content.config.ts`. Indhold er YAML-filer i `src/content/`:
+
+- **Værk** (`works/<slug>.yaml`): `title`, `year`, `technique`, `dimensions`, `status` (`available`/`sold`/`private`), `featured`, `images` (liste af `src` + `alt`; første er hovedbillede), `description`, `series` (liste af serie-slugs)
+- **Serie/Udstilling** (`series/<slug>.yaml`): `title`, `kind` (`series`/`exhibition`), `period`, `location`, `description`
+- **Side** (`pages/om.yaml`, `pages/kontakt.yaml`): `title`, `body`
+- **Indstillinger** (`site/settings.yaml`): kunstnernavn, intro, e-mail, links
+- Oversatte felter er objekter `{ da, en }`. Dansk er påkrævet; tom engelsk falder tilbage til dansk (`t()` i `src/i18n.ts`). Lange tekster er ren tekst; tom linje = nyt afsnit.
+- Værkbilleder ligger i `src/assets/works/<slug>/` og refereres relativt fra YAML (`../../assets/works/...`), så Astro optimerer dem.
+
+## Struktur og i18n
+
+- `src/i18n.ts`: sprog, URL'er per sprog (`paths`), UI-tekster (`ui`) og `t()`.
+- `src/views/*.astro`: selve siderne, som tager `lang` som prop.
+- `src/pages/`: tynde route-filer. Dansk i roden (`/vaerker/`, `/serier/`, `/om/`, `/kontakt/`), engelsk under `/en/` (`/en/works/`, `/en/series/`, `/en/about/`, `/en/contact/`). En ny side kræver en route-fil per sprog + en entry i `paths`.
+- `src/layouts/Layout.astro`: header/nav/sprogskifter/footer, hreflang. Hver side giver `alternate` (samme side på det andet sprog).
+- `src/styles/global.css`: CSS-variabler og grundstil. Mobil først.
+- Billeder: `<Image>` i grids (små bredder), `<Picture>` med AVIF/WebP og op til 2400px på værksider.
 
 ## Kommandoer
 

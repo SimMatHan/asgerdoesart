@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import { paths, t, useTranslations, type Lang } from '../i18n';
+import { getWorksInSeries, type Series } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	series: Series;
+}
+
+const { lang, series } = Astro.props;
+const tr = useTranslations(lang);
+const { data } = series;
+const title = t(data.title, lang);
+const description = t(data.description, lang);
+const works = await getWorksInSeries(series.id);
+const meta = [tr(`kind.${data.kind}`), data.period, data.location].filter(Boolean).join(' · ');
+---
+
+<Layout
+	lang={lang}
+	title={title}
+	description={description.split('\n')[0]}
+	alternate={paths.series(lang === 'da' ? 'en' : 'da', series.id)}
+>
+	<header>
+		<p class="muted">{meta}</p>
+		<h1>{title}</h1>
+		{description && <Paragraphs text={description} />}
+	</header>
+
+	{
+		works.length > 0 && (
+			<section>
+				<h2 class="visually-hidden">{tr('series.works')}</h2>
+				<WorkGrid works={works} lang={lang} />
+			</section>
+		)
+	}
+</Layout>
+
+<style>
+	header {
+		margin-bottom: var(--space-5);
+	}
+	header .muted {
+		margin-bottom: var(--space-2);
+	}
+</style>

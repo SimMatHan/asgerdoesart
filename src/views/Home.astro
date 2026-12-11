@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import { paths, t, useTranslations, type Lang } from '../i18n';
+import { getFeaturedWorks, getSettings } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const settings = await getSettings();
+const featured = await getFeaturedWorks();
+const intro = t(settings.intro, lang);
+---
+
+<Layout lang={lang} description={intro} alternate={paths.home(lang === 'da' ? 'en' : 'da')}>
+	<section class="intro">
+		<h1>{settings.name}</h1>
+		<Paragraphs text={intro} />
+	</section>
+
+	{
+		featured.length > 0 && (
+			<section>
+				<h2>{tr('home.featured')}</h2>
+				<WorkGrid works={featured} lang={lang} />
+			</section>
+		)
+	}
+
+	<p class="more"><a href={paths.works(lang)}>{tr('home.allWorks')} →</a></p>
+</Layout>
+
+<style>
+	.intro {
+		padding-block: var(--space-4) var(--space-6);
+	}
+	.intro h1 {
+		font-size: clamp(2.5rem, 12vw, 6rem);
+		letter-spacing: -0.03em;
+	}
+	.more {
+		margin-top: var(--space-5);
+	}
+</style>
