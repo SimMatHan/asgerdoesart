@@ -30,6 +30,7 @@ Princip: **ingen unødvendige afhængigheder**. Tilføj kun en pakke, hvis den l
 ```sh
 npm install        # installer afhængigheder
 npm run dev        # dev-server på http://localhost:4321
+npm run check      # typetjek (astro check)
 npm run build      # produktionsbuild til ./dist (SKAL gå igennem før PR)
 npm run preview    # se produktionsbuild lokalt
 ```
@@ -40,7 +41,7 @@ Start dev-serveren i baggrunden med `npx astro dev --background` (styr den med `
 
 1. Simon giver en opgave.
 2. Opret en **ny branch** fra opdateret `main` (`git switch main && git pull && git switch -c <type>/<kort-navn>`, fx `feat/vaerkoversigt`, `fix/billedstorrelser`).
-3. Lav ændringerne, **kør `npm run build` lokalt og sørg for at det går igennem**.
+3. Lav ændringerne, **kør `npm run check` og `npm run build` lokalt og sørg for at begge går igennem**.
 4. Commit, push branchen og åbn en PR med `gh pr create` med en kort beskrivelse af **hvad** og **hvorfor**.
 5. Vercel laver automatisk et preview-link på PR'en. Simon merger; merge til `main` deployer til produktion.
 
