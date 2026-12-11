@@ -13,6 +13,7 @@ Kræver Node 24 (se `.nvmrc`).
 ```sh
 npm install
 npm run dev      # http://localhost:4321
+npm run check    # typetjek
 npm run build    # produktionsbuild til ./dist
 npm run preview  # se buildet lokalt
 ```
