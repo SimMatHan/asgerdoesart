@@ -1,0 +1,152 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntries } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import { paths, t, useTranslations, type Lang } from '../i18n';
+import type { Work } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+	work: Work;
+}
+
+const { lang, work } = Astro.props;
+const tr = useTranslations(lang);
+const { data } = work;
+const title = t(data.title, lang);
+const description = t(data.description, lang);
+const partOf = await getEntries(data.series);
+---
+
+<Layout
+	lang={lang}
+	title={title}
+	description={description.split('\n')[0]}
+	alternate={paths.work(lang === 'da' ? 'en' : 'da', work.id)}
+>
+	<article>
+		<div class="images">
+			{
+				data.images.map((img, i) => (
+					<figure>
+						<Picture
+							src={img.src}
+							alt={t(img.alt, lang) || title}
+							formats={['avif', 'webp']}
+							widths={[800, 1200, 1800, 2400]}
+							sizes="(min-width: 64rem) 60vw, 100vw"
+							loading={i === 0 ? 'eager' : 'lazy'}
+							fetchpriority={i === 0 ? 'high' : 'auto'}
+						/>
+					</figure>
+				))
+			}
+		</div>
+
+		<div class="info">
+			<h1>{title}</h1>
+			<dl>
+				<dt>{tr('work.year')}</dt>
+				<dd>{data.year}</dd>
+				<dt>{tr('work.technique')}</dt>
+				<dd>{t(data.technique, lang)}</dd>
+				{
+					data.dimensions && (
+						<>
+							<dt>{tr('work.dimensions')}</dt>
+							<dd>{data.dimensions}</dd>
+						</>
+					)
+				}
+				{
+					data.status && (
+						<>
+							<dt>{tr('work.status')}</dt>
+							<dd>{tr(`status.${data.status}`)}</dd>
+						</>
+					)
+				}
+				{
+					partOf.length > 0 && (
+						<>
+							<dt>{tr('work.partOf')}</dt>
+							<dd>
+								{partOf.map((s, i) => (
+									<>
+										{i > 0 && ', '}
+										<a href={paths.series(lang, s.id)}>{t(s.data.title, lang)}</a>
+									</>
+								))}
+							</dd>
+						</>
+					)
+				}
+			</dl>
+			{description && <Paragraphs text={description} />}
+			<p><a href={paths.works(lang)}>← {tr('work.back')}</a></p>
+		</div>
+	</article>
+</Layout>
+
+<style>
+	article {
+		display: grid;
+		gap: var(--space-5);
+	}
+	@media (min-width: 64rem) {
+		article {
+			grid-template-columns: 3fr 2fr;
+			align-items: start;
+		}
+		.info {
+			position: sticky;
+			top: var(--space-4);
+		}
+	}
+	/* Mobil: billederne ligger i en vandret række man swiper igennem,
+	   så titel og data ses lige under første billede. */
+	.images {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 100%;
+		gap: var(--space-3);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: contain;
+		scrollbar-width: thin;
+	}
+	figure {
+		margin: 0;
+		scroll-snap-align: start;
+	}
+	figure :global(img) {
+		width: 100%;
+		max-height: 75vh;
+		object-fit: contain;
+		object-position: left top;
+	}
+	/* Stor skærm: billederne stables lodret ved siden af teksten. */
+	@media (min-width: 64rem) {
+		.images {
+			grid-auto-flow: row;
+			gap: var(--space-4);
+			overflow: visible;
+		}
+		figure :global(img) {
+			max-height: 90vh;
+		}
+	}
+	dl {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: var(--space-1) var(--space-3);
+		margin: 0 0 var(--space-4);
+	}
+	dt {
+		color: var(--color-muted);
+	}
+	dd {
+		margin: 0;
+	}
+</style>

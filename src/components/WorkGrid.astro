@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import { paths, t, type Lang } from '../i18n';
+import type { Work } from '../lib/content';
+
+interface Props {
+	works: Work[];
+	lang: Lang;
+}
+
+const { works, lang } = Astro.props;
+---
+
+<ul class="grid">
+	{
+		works.map((work) => {
+			const cover = work.data.images[0]!;
+			const title = t(work.data.title, lang);
+			return (
+				<li>
+					<a href={paths.work(lang, work.id)}>
+						<div class="frame">
+							<Image
+								src={cover.src}
+								alt={t(cover.alt, lang) || title}
+								widths={[400, 700, 1000]}
+								sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw"
+							/>
+						</div>
+						<span class="title">{title}</span>
+						<span class="muted">{work.data.year}</span>
+					</a>
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-5) var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 40rem) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	a {
+		display: block;
+		text-decoration: none;
+	}
+	.frame {
+		aspect-ratio: 4 / 5;
+		display: grid;
+		place-items: center;
+		background: var(--color-line);
+		margin-bottom: var(--space-2);
+		overflow: hidden;
+	}
+	.frame :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	.title {
+		display: block;
+		font-weight: 500;
+	}
+	a:hover .title {
+		text-decoration: underline;
+	}
+	.muted {
+		font-size: 0.875rem;
+	}
+</style>

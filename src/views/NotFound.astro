@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { paths, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+---
+
+<Layout lang={lang} title={tr('notFound.title')} alternate={paths.home(lang === 'da' ? 'en' : 'da')}>
+	<h1>{tr('notFound.title')}</h1>
+	<p><a href={paths.home(lang)}>{tr('notFound.back')}</a></p>
+</Layout>

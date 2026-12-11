@@ -1,0 +1,8 @@
+name: Asgerdoesart
+intro:
+  da: Eksempeltekst. En kort introduktion til kunstneren og værkerne.
+  en: Sample text. A short introduction to the artist and the work.
+email: kontakt@example.com
+links:
+  - label: Instagram
+    url: https://www.instagram.com/

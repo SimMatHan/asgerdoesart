@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import { paths, t, useTranslations, type Lang } from '../i18n';
+import { getAllSeries, getWorks } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const works = await getWorks();
+const allSeries = await getAllSeries();
+---
+
+<Layout lang={lang} title={tr('works.title')} alternate={paths.works(lang === 'da' ? 'en' : 'da')}>
+	<h1>{tr('works.title')}</h1>
+	<WorkGrid works={works} lang={lang} />
+
+	{
+		allSeries.length > 0 && (
+			<section class="series">
+				<h2>{tr('works.seriesTitle')}</h2>
+				<ul>
+					{allSeries.map((s) => (
+						<li>
+							<a href={paths.series(lang, s.id)}>{t(s.data.title, lang)}</a>
+							<span class="muted">
+								{' '}
+								· {tr(`kind.${s.data.kind}`)}
+								{s.data.period && `, ${s.data.period}`}
+							</span>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</Layout>
+
+<style>
+	.series {
+		margin-top: var(--space-6);
+		padding-top: var(--space-4);
+		border-top: 1px solid var(--color-line);
+	}
+	.series ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.series li {
+		padding-block: var(--space-1);
+	}
+</style>

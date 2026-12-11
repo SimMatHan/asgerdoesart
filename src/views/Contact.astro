@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import { paths, t, useTranslations, type Lang } from '../i18n';
+import { getPage, getSettings } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const page = await getPage('kontakt');
+const settings = await getSettings();
+const title = t(page.title, lang);
+---
+
+<Layout lang={lang} title={title} alternate={paths.contact(lang === 'da' ? 'en' : 'da')}>
+	<h1>{title}</h1>
+	<Paragraphs text={t(page.body, lang)} />
+
+	<dl>
+		{
+			settings.email && (
+				<>
+					<dt>{tr('contact.email')}</dt>
+					<dd>
+						<a href={`mailto:${settings.email}`}>{settings.email}</a>
+					</dd>
+				</>
+			)
+		}
+		{
+			settings.links.length > 0 && (
+				<>
+					<dt>{tr('contact.links')}</dt>
+					{settings.links.map((link) => (
+						<dd>
+							<a href={link.url} rel="me noopener">
+								{link.label}
+							</a>
+						</dd>
+					))}
+				</>
+			)
+		}
+	</dl>
+</Layout>
+
+<style>
+	dl {
+		margin: var(--space-5) 0 0;
+	}
+	dt {
+		color: var(--color-muted);
+		margin-top: var(--space-3);
+	}
+	dd {
+		margin: 0;
+		font-size: 1.125rem;
+	}
+</style>

@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Paragraphs from '../components/Paragraphs.astro';
+import { paths, t, type Lang } from '../i18n';
+import { getPage } from '../lib/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await getPage('om');
+const title = t(page.title, lang);
+---
+
+<Layout lang={lang} title={title} alternate={paths.about(lang === 'da' ? 'en' : 'da')}>
+	<h1>{title}</h1>
+	<Paragraphs text={t(page.body, lang)} />
+</Layout>
