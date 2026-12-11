@@ -71,6 +71,12 @@ Regler:
 - Merge aldrig selv PR'er – det gør Simon.
 - Sig tydeligt til, når Simon selv skal gøre noget (konti, hosting, miljøvariabler, GitHub-indstillinger osv.).
 - Indholdsændringer fra Asger kommer via Keystatic som commits; rør ikke hans indhold uden at blive bedt om det.
+- Asgers commits lander direkte på `main`: kør altid `git pull` på `main`, før du opretter en ny branch.
+
+Håndhævelse:
+- GitHub-ruleset `main` blokerer kun sletning og force-push. PR og byggetjek er **ikke** påkrævet af GitHub, fordi Keystatic skal kunne committe direkte til `main` for Asger (Keystatic gemmer som den indloggede bruger, så en app-undtagelse virker ikke).
+- Derfor håndhæves reglerne for Claude af hooken `.claude/hooks/beskyt-main.sh` (PreToolUse på Bash): den blokerer `git commit` på `main`, `git push` til/fra `main` og `gh pr merge`. Omgå den aldrig; bliver et kald blokeret, så opret en branch.
+- GitHub Actions kører stadig typetjek og build på hver PR – vent på grønt, før du melder en PR klar.
 
 ## Dokumentation
 
